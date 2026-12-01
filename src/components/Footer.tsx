@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { INSTAGRAM_URL, WHATSAPP_URL, InstagramIcon, WhatsAppIcon } from './FloatingSocialButtons';
 
 export default function Footer() {
   return (
@@ -31,22 +32,24 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3">
               <a 
-                href="https://wa.me/21646595833" 
+                href={WHATSAPP_URL} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white flex items-center justify-center transition-all"
-                title="WhatsApp"
+                className="w-10 h-10 rounded-xl bg-[#25d366]/20 hover:bg-[#25d366] text-[#25d366] hover:text-white flex items-center justify-center transition-all"
+                title="WhatsApp Direct"
+                aria-label="WhatsApp"
               >
-                💬
+                <WhatsAppIcon className="w-5 h-5" />
               </a>
               <a 
-                href="https://instagram.com/3dcraft.tn" 
+                href={INSTAGRAM_URL} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-pink-600/20 hover:bg-pink-600 text-pink-400 hover:text-white flex items-center justify-center transition-all"
-                title="Instagram"
+                className="w-10 h-10 rounded-xl bg-pink-600/20 hover:bg-gradient-to-tr hover:from-amber-400 hover:via-pink-500 hover:to-purple-600 text-pink-400 hover:text-white flex items-center justify-center transition-all"
+                title="Instagram @3dcraft_services"
+                aria-label="Instagram"
               >
-                📸
+                <InstagramIcon className="w-5 h-5" />
               </a>
             </div>
           </div>
@@ -88,11 +91,33 @@ export default function Footer() {
               <li className="flex items-center gap-2">
                 <span>📍</span> Tunis, Tunisie
               </li>
-              <li className="flex items-center gap-2">
-                <span>📞</span> +216 46 595 833
+              <li>
+                <a href="tel:+21646595833" className="flex items-center gap-2 hover:text-emerald-400 transition-colors">
+                  <span>📞</span> +216 46 595 833
+                </a>
+              </li>
+              <li>
+                <a 
+                  href={WHATSAPP_URL} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center gap-2 hover:text-[#25d366] transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-[#25d366]" /> WhatsApp direct
+                </a>
+              </li>
+              <li>
+                <a 
+                  href={INSTAGRAM_URL} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center gap-2 hover:text-pink-400 transition-colors"
+                >
+                  <InstagramIcon className="w-4 h-4 text-pink-400" /> @3dcraft_services
+                </a>
               </li>
               <li className="flex items-center gap-2">
-                <span>⚡</span> Lun - Sam : 09h00 - 19h00
+                <span>⏰</span> Lun - Sam : 09h00 - 19h00
               </li>
               <li className="pt-2">
                 <Link 
