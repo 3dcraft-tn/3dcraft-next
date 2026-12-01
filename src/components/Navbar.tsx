@@ -50,6 +50,9 @@ export default function Navbar() {
             <Link href="/#partners" className="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors">
               Partenaires
             </Link>
+            <Link href="/#contact" className="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors">
+              Contact
+            </Link>
           </div>
 
           {/* RIGHT ACTION BUTTONS */}
@@ -134,6 +137,13 @@ export default function Navbar() {
             className="block px-3 py-2 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg"
           >
             Partenaires
+          </Link>
+          <Link 
+            href="/#contact" 
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg"
+          >
+            Contact
           </Link>
           <div className="pt-2 flex flex-col gap-2">
             <a 
