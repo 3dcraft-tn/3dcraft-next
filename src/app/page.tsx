@@ -9,6 +9,7 @@ import ServicesSection from '@/components/ServicesSection';
 import ProductCard from '@/components/ProductCard';
 import ProductModal from '@/components/ProductModal';
 import Footer from '@/components/Footer';
+import FloatingSocialButtons, { INSTAGRAM_URL, WHATSAPP_URL, InstagramIcon, WhatsAppIcon } from '@/components/FloatingSocialButtons';
 
 import type { Product, Partner } from '@/lib/types';
 import { CATEGORIES } from '@/lib/types';
@@ -159,10 +160,62 @@ export default function HomePage() {
       {/* 5. SERVICES SECTION */}
       <ServicesSection />
 
-      {/* 6. FOOTER */}
+      {/* 6. CONTACT & DEVIS RAPIDE SECTION */}
+      <section className="py-16 bg-gradient-to-br from-emerald-50 via-white to-slate-50 border-b border-slate-200" id="contact">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-emerald-600 font-extrabold text-xs uppercase tracking-widest bg-emerald-100/70 px-3.5 py-1 rounded-full border border-emerald-200">
+            Contact Direct Atelier
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
+            Un Projet ou <span className="text-emerald-600">Une Idée Spéciale</span> ?
+          </h2>
+          <p className="text-slate-600 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+            Partagez vos fichiers STL/OBJ, croquis ou idées directement avec notre atelier sur WhatsApp ou Instagram et obtenez un devis rapide.
+          </p>
+
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-4">
+            <a
+              href={`${WHATSAPP_URL}?text=${encodeURIComponent("Bonjour 3D Craft, j'ai une idée de création 3D !")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#25d366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm sm:text-base rounded-xl shadow-lg shadow-[#25d366]/25 hover:-translate-y-0.5 transition-all"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+              <span>Discuter sur WhatsApp</span>
+            </a>
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                background:
+                  'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)',
+              }}
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 text-white font-extrabold text-sm sm:text-base rounded-xl shadow-lg shadow-pink-500/25 hover:-translate-y-0.5 transition-all"
+            >
+              <InstagramIcon className="w-5 h-5" />
+              <span>Suivre @3dcraft_services</span>
+            </a>
+
+            <a
+              href="tel:+21646595833"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm sm:text-base rounded-xl border border-slate-300 shadow-sm hover:-translate-y-0.5 transition-all"
+            >
+              <span>📞</span>
+              <span>+216 46 595 833</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FOOTER */}
       <Footer />
 
-      {/* 7. ORDER MODAL */}
+      {/* 8. FLOATING SOCIAL BUTTONS (INSTAGRAM & WHATSAPP) */}
+      <FloatingSocialButtons />
+
+      {/* 9. ORDER MODAL */}
       <ProductModal 
         product={modalProduct} 
         onClose={() => setModalProduct(null)} 
